@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Library Management API",
+    "_postman_id": "12345",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Genres",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/genres"
+      }
+    },
+    {
+      "name": "Create Genre",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/genres"
+      }
+    },
+    {
+      "name": "Get Books",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/books"
+      }
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/register"
+      }
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:3000/auth/login"
+      }
+    }
+  ]
+}
