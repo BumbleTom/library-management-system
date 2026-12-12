@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  RETURNED
+  REJECTED
+}
+
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model BorrowRequest {
+  id          Int           @id @default(autoincrement())
+  userId      Int
+  bookId      Int
+  requestDate DateTime      @default(now())
+  dueDate     DateTime
+  returnDate  DateTime?
+  fineAmount  Float         @default(0)
+  status      BorrowStatus  @default(PENDING)
+}
+
+model Space {
+  id          Int       @id @default(autoincrement())
+  name        String
+  description String?
+
+  bookings    Booking[]
+}
+
+model Booking {
+  id         Int            @id @default(autoincrement())
+  userId     Int
+  spaceId    Int
+  date       DateTime
+  startTime  String
+  endTime    String
+  status     BookingStatus  @default(PENDING)
+
+  space      Space @relation(fields: [spaceId], references: [id])
+}
